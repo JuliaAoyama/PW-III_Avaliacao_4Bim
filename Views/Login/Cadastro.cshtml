@@ -1,0 +1,39 @@
+@model Cadastro
+@{
+    Layout = "_LayoutDeslogado";
+    ViewData["Title"] = "Cadastro";
+}
+<section class="auth-wrapper">
+    <div class="auth-card">
+        <div class="text-center mb-4">
+            <div class="toy-mark">B</div>
+            <h1>Crie sua conta</h1>
+            <p>Crie sua conta e entre no mundo da diversão.</p>
+        </div>
+        <form method="post" asp-controller="Login" asp-action="Cadastro">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+            <div class="mb-3">
+                <label asp-for="Nome" class="form-label">Nome</label>
+                <input asp-for="Nome" class="form-control" placeholder="Seu nome" />
+                <span asp-validation-for="Nome" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">E-mail</label>
+                <input asp-for="Email" type="email" class="form-control" placeholder="seu@email.com" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Senha" class="form-label">Senha</label>
+                <input asp-for="Senha" type="password" class="form-control" placeholder="Mínimo de 8 caracteres" />
+                <span asp-validation-for="Senha" class="text-danger"></span>
+            </div>
+            <div class="mb-4">
+                <label asp-for="ConfirmarSenha" class="form-label">Confirmar senha</label>
+                <input asp-for="ConfirmarSenha" type="password" class="form-control" />
+                <span asp-validation-for="ConfirmarSenha" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-toy w-100">Criar conta</button>
+        </form>
+        <p class="text-center mt-4 mb-0">Já tem conta? <a asp-controller="Login" asp-action="Index">Entrar</a></p>
+    </div>
+</section>

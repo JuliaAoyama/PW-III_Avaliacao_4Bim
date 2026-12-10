@@ -1,0 +1,57 @@
+@model IEnumerable<Brinquedo>
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Minha coleção de brinquedos";
+}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">UM MUNDO DE DIVERSÃO</p>
+        <h1>Minha coleção de brinquedos</h1>
+        <p class="text-muted">Olá, @ViewBag.NomeUsuario! Aqui estão os brinquedos da sua coleção.</p>
+    </div>
+    <a class="btn btn-toy" asp-controller="Brinquedos" asp-action="Criar">+ Adicionar brinquedo</a>
+</div>
+@if (!Model.Any())
+{
+    <section class="empty-state">
+        <div class="empty-icon">📚</div>
+        <h2>Sua coleção está esperando diversão!</h2>
+        <p>Adicione o primeiro brinquedo à sua coleção.</p>
+        <a class="btn btn-toy" asp-controller="Brinquedos" asp-action="Criar">Adicionar primeiro brinquedo</a>
+    </section>
+}
+else
+{
+    <div class="row g-4">
+    @foreach (var brinquedo in Model)
+    {
+        <div class="col-12 col-md-6 col-xl-4">
+            <article class="toy-card h-100">
+                @if (!string.IsNullOrEmpty(brinquedo.Imagem))
+                {
+                    <img class="toy-image" src="~/uploads/@brinquedo.Imagem" alt="Foto de @brinquedo.Nome" />
+                }
+                else
+                {
+                    <div class="toy-image cover-placeholder">Sem foto</div>
+                }
+                <div class="toy-details">
+                    <h2>@brinquedo.Nome</h2>
+                    <p class="toy-brand">@brinquedo.Marca</p>
+                    <p><strong>Categoria:</strong> @brinquedo.Categoria</p>
+                    <p><strong>Adicionado em:</strong> @brinquedo.DataCadastroBrinquedo.ToString("dd/MM/yyyy")</p>
+                    <p class="rating">@string.Concat(Enumerable.Repeat("★", brinquedo.Avaliacao))@string.Concat(Enumerable.Repeat("☆", 5 - brinquedo.Avaliacao))</p>
+                    @if (!string.IsNullOrWhiteSpace(brinquedo.Descricao))
+                    {
+                        <p class="toy-description">@brinquedo.Descricao</p>
+                    }
+                    <div class="toy-actions">
+                        <a asp-controller="Brinquedos" asp-action="Editar" asp-route-id="@brinquedo.Id">Editar</a>
+                        <a class="delete-link" asp-controller="Brinquedos" asp-action="Remover" asp-route-id="@brinquedo.Id">Remover</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    }
+    </div>
+}

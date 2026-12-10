@@ -1,0 +1,30 @@
+@model Login
+@{
+    Layout = "_LayoutDeslogado";
+    ViewData["Title"] = "Entrar";
+}
+<section class="auth-wrapper">
+    <div class="auth-card">
+        <div class="text-center mb-4">
+            <div class="toy-mark">B</div>
+            <h1>Bem-vindo à BrincaSpace</h1>
+            <p>Entre para explorar sua coleção de brinquedos.</p>
+        </div>
+        <form method="post" asp-controller="Login" asp-action="Entrar">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">E-mail</label>
+                <input asp-for="Email" type="email" class="form-control" placeholder="seu@email.com" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="mb-4">
+                <label asp-for="Senha" class="form-label">Senha</label>
+                <input asp-for="Senha" type="password" class="form-control" placeholder="Sua senha" />
+                <span asp-validation-for="Senha" class="text-danger"></span>
+            </div>
+            <p class="text-danger">@ViewBag.MensagemLogin</p>
+            <button type="submit" class="btn btn-toy w-100">Entrar</button>
+        </form>
+        <p class="text-center mt-4 mb-0">Ainda não tem conta? <a asp-controller="Login" asp-action="Cadastro">Cadastre-se</a></p>
+    </div>
+</section>

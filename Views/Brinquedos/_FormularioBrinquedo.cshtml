@@ -1,0 +1,48 @@
+@model BrinquedoForm
+<form asp-action="@ViewContext.RouteData.Values["action"]" method="post" enctype="multipart/form-data" class="form-card">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Nome" class="form-label">Nome do brinquedo</label>
+        <input asp-for="Nome" class="form-control" />
+        <span asp-validation-for="Nome" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Marca" class="form-label">Marca</label>
+        <input asp-for="Marca" class="form-control" />
+        <span asp-validation-for="Marca" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Categoria" class="form-label">Categoria</label>
+        <input asp-for="Categoria" class="form-control" />
+        <span asp-validation-for="Categoria" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DataCadastroBrinquedo" class="form-label">Data de aquisição</label>
+        <input asp-for="DataCadastroBrinquedo" type="date" class="form-control" />
+        <span asp-validation-for="DataCadastroBrinquedo" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Avaliacao" class="form-label">Nota de diversão</label>
+        <select asp-for="Avaliacao" class="form-select">
+            <option value="1">1 estrela</option>
+            <option value="2">2 estrelas</option>
+            <option value="3">3 estrelas</option>
+            <option value="4">4 estrelas</option>
+            <option value="5">5 estrelas</option>
+        </select>
+        <span asp-validation-for="Avaliacao" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Descricao" class="form-label">Descrição</label>
+        <textarea asp-for="Descricao" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Descricao" class="text-danger"></span>
+    </div>
+    <div class="mb-4">
+        <label asp-for="Imagem" class="form-label">Foto do brinquedo</label>
+        <input asp-for="Imagem" type="file" accept="image/png,image/jpeg,image/webp" class="form-control" />
+        <small class="text-muted">JPG, PNG ou WEBP, até 5 MB. Ao editar, deixe vazio para manter a foto atual.</small>
+        <span asp-validation-for="Imagem" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-toy">Salvar brinquedo</button>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>

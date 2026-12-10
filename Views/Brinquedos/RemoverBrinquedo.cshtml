@@ -1,0 +1,14 @@
+@model Brinquedo
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Remover brinquedo";
+}
+<section class="form-card">
+    <h1>Remover brinquedo</h1>
+    <p>Tem certeza de que deseja excluir <strong>@Model.Nome</strong> da sua coleção?</p>
+    <form asp-controller="Brinquedos" asp-action="Remover" method="post">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button type="submit" class="btn btn-danger">Remover</button>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</section>
